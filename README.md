@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# RajYogi Chatbot - AI Astrologer
+# AstroVaani - AI Astrologer
 
 A beautiful, responsive web application that provides personalized astrological readings using Google's Gemini AI.
 
@@ -188,7 +188,7 @@ For support or questions:
 ---
 
 =======
-# RajYogi Chatbot - AI Astrologer
+# AstroVaani - AI Astrologer
 
 A beautiful, responsive web application that provides personalized astrological readings using Google's Gemini AI.
 

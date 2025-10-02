@@ -1,4 +1,4 @@
-// Main JavaScript functionality for RajYogi Chatbot
+// Main JavaScript functionality for AstroVaani
 
 // Global variables for language and user data
 let currentLanguage = 'english';
