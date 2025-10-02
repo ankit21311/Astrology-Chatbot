@@ -6,9 +6,27 @@
     <title>AstroVaani - AI Astrologer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        #dobLabel, #timeLabel {
+            color: white;
+        }
+    </style>
 </head>
 <body>
+<!-- Header -->
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <i class="fas fa-atom"></i>
+            <span class="logo-text">
+                    <span class="logo-english">Astro</span><span class="logo-hindi">वाणी</span>
+                </span>
+        </div>
+        </div>
+    </header>
 
     <!-- Step 1: Language Selection Screen -->
     <div class="step-container active" id="step1-language">
@@ -16,9 +34,9 @@
             <div class="language-container">
                 <div class="language-header">
                     <div class="astrologer-avatar">
-                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-atom"></i>
                     </div>
-                    <h1>Welcome to AstroVaani</h1>
+                    <h1>Welcome to Astroवाणी</h1>
                     <p>Choose your preferred language to continue</p>
                     <p class="hindi-text">अपनी पसंदीदा भाषा चुनें</p>
                 </div>
@@ -38,76 +56,80 @@
 
     <!-- Step 2: Details Form -->
     <div class="step-container" id="step2-details">
-        <div class="details-form-container">
-            <div class="form-header">
-                <div class="astrologer-avatar">
-                    <i class="fas fa-sparkles"></i>
+        <div class="main-container">
+            <div class="details-form-container">
+                <div class="form-header">
+                    <div class="astrologer-avatar">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h1 id="formTitle">Tell me about yourself</h1>
+                    <p id="formSubtitle">Enter your birth details for your personalized reading</p>
+                    <button class="language-switch" onclick="goToStep(1)">
+                        <i class="fas fa-language"></i>
+                        <span id="currentLanguage">English</span>
+                    </button>
                 </div>
-                <h1 id="formTitle">Tell me about yourself</h1>
-                <p id="formSubtitle">Enter your birth details for your personalized reading</p>
-                <button class="language-switch" onclick="goToStep(1)">
-                    <i class="fas fa-language"></i>
-                    <span id="currentLanguage">English</span>
-                </button>
+
+                <form id="astrologyForm" class="astrology-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            <label for="name" id="nameLabel">Full Name</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" id="dob" name="dob" required>
+                            <label for="dob" id="dobLabel">Date of Birth</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="time" id="time" name="time">
+                            <label for="time" id="timeLabel">Time of Birth (Optional)</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="place" name="place" placeholder="City of Birth">
+                            <label for="place" id="placeLabel">Place of Birth</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="country" name="country" placeholder="Country">
+                            <label for="country" id="countryLabel">Country</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="get-reading-btn" id="getReadingBtn">
+                        <i class="fas fa-sparkles"></i>
+                        <span id="getReadingText">Get My Reading</span>
+                    </button>
+                </form>
             </div>
-            
-            <form id="astrologyForm" class="astrology-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        <label for="name" id="nameLabel">Full Name</label>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="date" id="dob" name="dob" required>
-                        <label for="dob" id="dobLabel">Date of Birth</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="time" id="time" name="time">
-                        <label for="time" id="timeLabel">Time of Birth (Optional)</label>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" id="place" name="place" placeholder="City of Birth">
-                        <label for="place" id="placeLabel">Place of Birth</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="country" name="country" placeholder="Country">
-                        <label for="country" id="countryLabel">Country</label>
-                    </div>
-                </div>
-                
-                <button type="submit" class="get-reading-btn" id="getReadingBtn">
-                    <i class="fas fa-stars"></i>
-                    <span id="getReadingText">Get My Reading</span>
-                </button>
-            </form>
         </div>
     </div>
 
     <!-- Step 3: Insights/Reading Results -->
     <div class="step-container" id="step3-insights">
-        <div class="insights-container">
-            <div class="insights-header">
-                <div class="astrologer-avatar">
-                    <i class="fas fa-star-of-david"></i>
+        <div class="main-container">
+            <div class="insights-container">
+                <div class="insights-header">
+                    <div class="astrologer-avatar">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h1 id="insightsTitle">Your Reading Results</h1>
+                    <p id="insightsSubtitle">Based on your birth details</p>
                 </div>
-                <h1 id="insightsTitle">Your Cosmic Reading</h1>
-                <p id="insightsSubtitle">Based on your birth details</p>
+
+                <div class="insights-content" id="insightsContent">
+                    <!-- Insights will be populated here -->
+                </div>
+
+                <button class="start-chat-btn" id="startChatBtn" onclick="goToStep(4)">
+                    <i class="fas fa-comments"></i>
+                    <span id="startChatText">Start Conversation</span>
+                </button>
             </div>
-            
-            <div class="insights-content" id="insightsContent">
-                <!-- Insights will be populated here -->
-            </div>
-            
-            <button class="start-chat-btn" id="startChatBtn" onclick="goToStep(4)">
-                <i class="fas fa-comments"></i>
-                <span id="startChatText">Start Conversation</span>
-            </button>
         </div>
     </div>
 
@@ -116,7 +138,7 @@
         <div class="chat-container">
             <div class="chat-header">
                 <div class="astrologer-avatar">
-                    <i class="fas fa-robot"></i>
+                    <i class="fas fa-atom"></i>
                 </div>
                 <h2 id="chatTitle">Continue Your Journey</h2>
                 <p id="chatSubtitle">Ask me anything about your horoscope</p>
@@ -145,7 +167,7 @@
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-content">
             <div class="loading-avatar">
-                <i class="fas fa-sparkles"></i>
+                <i class="fas fa-atom"></i>
             </div>
             <div class="loading-text">
                 <div class="typing-indicator">
@@ -157,7 +179,6 @@
             </div>
         </div>
     </div>
-
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

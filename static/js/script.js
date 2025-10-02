@@ -1,4 +1,4 @@
-// Main JavaScript functionality for AstroVaani
+// Main JavaScript functionality for AstroVaani - Modern Theme
 
 // Global variables for language and user data
 let currentLanguage = 'english';
@@ -19,7 +19,7 @@ const translations = {
         getReadingText: "Get My Reading",
         
         // Step 3 - Insights
-        insightsTitle: "Your Cosmic Reading",
+        insightsTitle: "Your Reading Results",
         insightsSubtitle: "Based on your birth details",
         startChatText: "Start Conversation",
         
@@ -29,7 +29,7 @@ const translations = {
         backToInsights: "Back to Insights",
         
         // Loading and messages
-        loadingMessage: "Consulting the stars...",
+        loadingMessage: "Analyzing your birth chart...",
         nameRequired: "Please enter your name and date of birth at minimum.",
         errorOccurred: "An error occurred. Please try again.",
         
@@ -58,7 +58,7 @@ const translations = {
         getReadingText: "मेरी राशिफल पढ़ें",
         
         // Step 3 - Insights
-        insightsTitle: "आपका ब्रह्मांडीय पाठ",
+        insightsTitle: "आपके पाठ परिणाम",
         insightsSubtitle: "आपके जन्म विवरण के आधार पर",
         startChatText: "बातचीत शुरू करें",
         
@@ -68,7 +68,7 @@ const translations = {
         backToInsights: "अंतर्दृष्टि पर वापस जाएं",
         
         // Loading and messages
-        loadingMessage: "सितारों से सलाह ली जा रही है...",
+        loadingMessage: "आपके जन्म चार्ट का विश्लेषण कर रहे हैं...",
         nameRequired: "कृपया कम से कम अपना नाम और जन्म तिथि दर्ज करें।",
         errorOccurred: "एक त्रुटि हुई। कृपया पुनः प्रयास करें।",
         
@@ -113,9 +113,16 @@ function setupEventListeners() {
     
     if (chatInput) {
         chatInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
                 sendChatMessage();
             }
+        });
+
+        // Auto-resize textarea
+        chatInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
         });
     }
     
@@ -216,7 +223,7 @@ async function handleFormSubmission(e) {
     
     // Validation
     if (!name || !dob) {
-        alert(translations[currentLanguage].nameRequired);
+        showNotification(translations[currentLanguage].nameRequired, 'error');
         return;
     }
     
@@ -258,7 +265,7 @@ async function handleFormSubmission(e) {
         }
     } catch (error) {
         console.error('Error getting reading:', error);
-        alert(translations[currentLanguage].errorOccurred);
+        showNotification(translations[currentLanguage].errorOccurred, 'error');
     } finally {
         hideLoading();
     }
@@ -376,9 +383,15 @@ async function sendChatMessage() {
     const message = input.value.trim();
     
     if (!message) return;
-    
+
+    // Disable input and button
+    input.disabled = true;
+    const sendBtn = document.getElementById('sendChatBtn');
+    sendBtn.disabled = true;
+
     // Clear input
     input.value = '';
+    input.style.height = 'auto';
     
     // Add user message to chat
     addChatMessage(message, 'user');
@@ -414,6 +427,11 @@ async function sendChatMessage() {
         console.error('Error sending message:', error);
         removeTypingIndicator(typingId);
         addChatMessage(translations[currentLanguage].errorOccurred, 'assistant');
+    } finally {
+        // Re-enable input and button
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
     }
 }
 
@@ -423,26 +441,16 @@ function addChatMessage(message, sender) {
     
     const messageDiv = document.createElement('div');
     messageDiv.className = `chat-message ${sender}`;
-    
-    if (sender === 'user') {
-        messageDiv.innerHTML = `
-            <div class="message-content user-message">
-                <p>${message}</p>
-            </div>
-        `;
-    } else {
-        messageDiv.innerHTML = `
-            <div class="message-content assistant-message">
-                <div class="assistant-avatar">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <div class="message-text">
-                    <p>${message.replace(/\n/g, '<br>')}</p>
-                </div>
-            </div>
-        `;
-    }
-    
+
+    const messageContent = document.createElement('div');
+    messageContent.className = 'message-content';
+
+    const messageText = document.createElement('p');
+    messageText.innerHTML = message.replace(/\n/g, '<br>');
+
+    messageContent.appendChild(messageText);
+    messageDiv.appendChild(messageContent);
+
     container.appendChild(messageDiv);
     container.scrollTop = container.scrollHeight;
 }
@@ -452,22 +460,18 @@ function addTypingIndicator() {
     if (!container) return null;
     
     const typingDiv = document.createElement('div');
-    typingDiv.className = 'chat-message typing-indicator-message';
-    typingDiv.innerHTML = `
-        <div class="message-content assistant-message">
-            <div class="assistant-avatar">
-                <i class="fas fa-robot"></i>
-            </div>
-            <div class="message-text">
-                <div class="typing-indicator">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-    `;
-    
+    typingDiv.className = 'chat-message assistant typing-indicator-message';
+
+    const messageContent = document.createElement('div');
+    messageContent.className = 'message-content';
+
+    const typingIndicator = document.createElement('div');
+    typingIndicator.className = 'typing-indicator';
+    typingIndicator.innerHTML = '<span></span><span></span><span></span>';
+
+    messageContent.appendChild(typingIndicator);
+    typingDiv.appendChild(messageContent);
+
     container.appendChild(typingDiv);
     container.scrollTop = container.scrollHeight;
     
@@ -478,6 +482,62 @@ function removeTypingIndicator(indicator) {
     if (indicator && indicator.parentNode) {
         indicator.parentNode.removeChild(indicator);
     }
+}
+
+// Notification system
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+
+    // Style the notification
+    Object.assign(notification.style, {
+        position: 'fixed',
+        top: '20px',
+        right: '20px',
+        padding: '1rem 1.5rem',
+        borderRadius: '8px',
+        color: '#ffffff',
+        fontWeight: '500',
+        zIndex: '10000',
+        opacity: '0',
+        transform: 'translateY(-20px)',
+        transition: 'all 0.3s ease',
+        maxWidth: '400px',
+        wordWrap: 'break-word'
+    });
+
+    // Set background color based on type
+    switch (type) {
+        case 'error':
+            notification.style.background = '#ef4444';
+            break;
+        case 'success':
+            notification.style.background = '#10b981';
+            break;
+        default:
+            notification.style.background = '#8b5cf6';
+    }
+
+    document.body.appendChild(notification);
+
+    // Animate in
+    requestAnimationFrame(() => {
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateY(0)';
+    });
+
+    // Remove after 5 seconds
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateY(-20px)';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 5000);
 }
 
 // Loading functionality
@@ -500,76 +560,3 @@ function hideLoading() {
         overlay.classList.remove('active');
     }
 }
-
-// CSS for chat messages
-const chatStyles = `
-.chat-message {
-    margin-bottom: 1rem;
-    animation: slideIn 0.3s ease-out;
-}
-
-.message-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-}
-
-.user-message {
-    justify-content: flex-end;
-}
-
-.user-message .message-content {
-    background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
-    color: #1a1a1a;
-    padding: 1rem 1.5rem;
-    border-radius: 20px 20px 5px 20px;
-    max-width: 70%;
-    font-weight: 500;
-}
-
-.assistant-message {
-    justify-content: flex-start;
-}
-
-.assistant-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1a1a1a;
-    flex-shrink: 0;
-}
-
-.message-text {
-    background: #2d2d2d;
-    color: #ffffff;
-    padding: 1rem 1.5rem;
-    border-radius: 20px 20px 20px 5px;
-    max-width: 70%;
-    border: 1px solid #404040;
-}
-
-.message-text p {
-    margin: 0;
-    line-height: 1.5;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-`;
-
-// Inject chat styles
-const styleSheet = document.createElement('style');
-styleSheet.textContent = chatStyles;
-document.head.appendChild(styleSheet);
