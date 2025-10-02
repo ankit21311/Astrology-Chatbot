@@ -643,33 +643,37 @@ body {
 }
 
 .chat-header .astrologer-avatar {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     border-radius: 12px;
     background: #f9fafb;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1rem;
-    font-size: 1.4rem;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
     color: #1a1b23;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .chat-header .astrologer-avatar i {
     color: #1a1b23;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 2.2rem;
 }
 
 .chat-header h2 {
-    font-size: 1.8rem;
+    font-size: 2.2rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     color: #ffffff;
+    line-height: 1.2;
 }
 
 .chat-header p {
     color: #9ca3af;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
 }
 
 .back-to-insights {
@@ -961,11 +965,34 @@ body {
     .chat-header {
         padding: 1.5rem 1rem;
     }
-    
+
+    .chat-header .astrologer-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .chat-header .astrologer-avatar i {
+        font-size: 1.8rem;
+    }
+
+    .chat-header h2 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .chat-header p {
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+
     .back-to-insights {
         position: static;
         margin-bottom: 1rem;
         align-self: flex-start;
+        font-size: 0.85rem;
+        padding: 0.6rem 0.8rem;
     }
     
     .conversation-input-container {
@@ -986,6 +1013,14 @@ body {
     .message-content {
         max-width: 85%;
     }
+
+    .main-logo-english {
+        font-size: 2.8rem;
+    }
+
+    .main-logo-hindi {
+        font-size: 2.5rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1001,6 +1036,25 @@ body {
         font-size: 2rem;
     }
 
+    .chat-header h2 {
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+
+    .chat-header p {
+        font-size: 0.9rem;
+    }
+
+    .chat-header .astrologer-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+    }
+
+    .chat-header .astrologer-avatar i {
+        font-size: 1.6rem;
+    }
+
     .astrologer-avatar {
         width: 70px !important;
         height: 70px !important;
@@ -1014,5 +1068,13 @@ body {
 
     .logo-text {
         font-size: 0.9rem;
+    }
+
+    .main-logo-english {
+        font-size: 2.2rem;
+    }
+
+    .main-logo-hindi {
+        font-size: 2rem;
     }
 }
