@@ -390,41 +390,35 @@ body {
     color-scheme: dark;
     background: #1a1b23;
     color: #ffffff;
-    position: relative;
+    border: 1px solid #333440;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
 }
 
-/* Calendar and Clock Icons - Force White Color */
+.form-group input[type="date"]:focus,
+.form-group input[type="time"]:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: #1f2028;
+}
+
+/* Simple White Icons - Works across browsers */
 .form-group input[type="date"]::-webkit-calendar-picker-indicator,
 .form-group input[type="time"]::-webkit-calendar-picker-indicator {
-    filter: invert(1) brightness(1.2) contrast(1.1);
+    filter: invert(1);
     cursor: pointer;
-    background: transparent;
-    color: #ffffff;
     width: 20px;
     height: 20px;
     opacity: 1;
 }
 
-/* For Firefox - Calendar and Time Picker Icons */
-.form-group input[type="date"]::-moz-calendar-picker,
-.form-group input[type="time"]::-moz-time-picker {
-    filter: invert(1) brightness(1.2);
-    background-color: transparent;
-}
-
-/* Additional WebKit Styling for Date/Time Inputs */
+/* Text color for date/time fields */
 .form-group input[type="date"]::-webkit-datetime-edit,
-.form-group input[type="time"]::-webkit-datetime-edit {
-    color: #ffffff;
-    background: transparent;
-}
-
+.form-group input[type="time"]::-webkit-datetime-edit,
 .form-group input[type="date"]::-webkit-datetime-edit-fields-wrapper,
-.form-group input[type="time"]::-webkit-datetime-edit-fields-wrapper {
-    color: #ffffff;
-    background: transparent;
-}
-
+.form-group input[type="time"]::-webkit-datetime-edit-fields-wrapper,
 .form-group input[type="date"]::-webkit-datetime-edit-text,
 .form-group input[type="time"]::-webkit-datetime-edit-text,
 .form-group input[type="date"]::-webkit-datetime-edit-month-field,
@@ -434,41 +428,15 @@ body {
 .form-group input[type="time"]::-webkit-datetime-edit-minute-field,
 .form-group input[type="time"]::-webkit-datetime-edit-ampm-field {
     color: #ffffff;
-    background: transparent;
 }
 
-/* Force visibility of icons */
-.form-group input[type="date"],
-.form-group input[type="time"] {
-    background-image: none;
-    -webkit-appearance: none;
-    -moz-appearance: textfield;
-}
-
-.form-group input[type="date"]::-webkit-calendar-picker-indicator,
-.form-group input[type="time"]::-webkit-calendar-picker-indicator {
-    -webkit-appearance: none;
-    display: block;
-    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd'/%3e%3c/svg%3e") no-repeat center;
-    background-size: 16px 16px;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-}
-
-.form-group input[type="time"]::-webkit-calendar-picker-indicator {
-    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z' clip-rule='evenodd'/%3e%3c/svg%3e") no-repeat center;
-    background-size: 16px 16px;
-}
-
+/* Hide spin buttons */
 .form-group input[type="date"]::-webkit-inner-spin-button,
-.form-group input[type="time"]::-webkit-inner-spin-button {
-    display: none;
-}
-
+.form-group input[type="time"]::-webkit-inner-spin-button,
 .form-group input[type="date"]::-webkit-outer-spin-button,
 .form-group input[type="time"]::-webkit-outer-spin-button {
     display: none;
+    -webkit-appearance: none;
 }
 
 .get-reading-btn {
