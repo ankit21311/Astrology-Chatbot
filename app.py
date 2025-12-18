@@ -13,7 +13,7 @@ import google.generativeai as genai
 app = Flask(__name__)
 
 # Configure API key
-API_KEY = "AIzaSyCBud0hZ1NYFZJFZwaMbNZMLTUcwIBXxow"
+API_KEY = "AIzaSyCx3HacEJqUA2WVbEK3caOIXaP82_7RArg"
 genai.configure(api_key=API_KEY)
 
 def build_prompt(name, dob_iso, time_str, place_of_birth, language="english", tone="warm and compassionate"):
