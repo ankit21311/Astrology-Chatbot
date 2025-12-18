@@ -1,0 +1,1048 @@
+/* Modern Minimal Theme - Dark with Purple Accents */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #1a1b23;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Step Container System */
+.step-container {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.step-container.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header */
+.header {
+    background: #25262d;
+    border-bottom: 1px solid #333440;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.logo i {
+    color: #8b5cf6;
+    font-size: 1.5rem;
+}
+
+.logo-text {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.logo-english {
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+}
+
+.logo-hindi {
+    color: #8b5cf6;
+    font-family: 'Noto Sans Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-left: 0.1rem;
+}
+
+/* Main Content Container */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: #1a1b23;
+}
+
+/* Language Selection Styles */
+.language-selection {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #1a1b23;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.language-container {
+    text-align: center;
+    max-width: 600px;
+    padding: 2rem;
+}
+
+.language-header {
+    margin-bottom: 3rem;
+}
+
+.language-header .astrologer-avatar {
+    width: 100px;
+    height: 100px;
+    background: #f9fafb;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem auto;
+    font-size: 2.5rem;
+    color: #1a1b23;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.language-header .astrologer-avatar i {
+    color: #1a1b23;
+    font-weight: 600;
+}
+
+.language-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+.language-header h1 .logo-text {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.language-header h1 .logo-english {
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+}
+
+.language-header h1 .logo-hindi {
+    color: #8b5cf6;
+    font-family: 'Noto Sans Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-left: 0.1rem;
+}
+
+.language-header p {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
+
+.language-header .hindi-text {
+    font-size: 1rem;
+    color: #6b7280;
+    font-style: italic;
+    font-family: 'Noto Sans Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', Arial, sans-serif;
+}
+
+.language-options {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.language-btn {
+    background: #25262d;
+    border: 1px solid #333440;
+    border-radius: 12px;
+    padding: 1.5rem 2.5rem;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 160px;
+    text-decoration: none;
+}
+
+.language-btn:hover {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+}
+
+.language-btn i {
+    font-size: 2rem;
+    color: #8b5cf6;
+}
+
+.language-btn:hover i {
+    color: #ffffff;
+}
+
+.language-btn span {
+    font-size: 1.2rem;
+}
+
+/* Step 2: Details Form Styles */
+.details-form-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: #25262d;
+    border-radius: 16px;
+    border: 1px solid #333440;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.form-header .astrologer-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+    color: #1a1b23;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.form-header .astrologer-avatar i {
+    color: #1a1b23;
+    font-weight: 600;
+}
+
+.form-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.form-header p {
+    color: #9ca3af;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.astrology-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row:first-child {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    background: #1a1b23;
+    border: 1px solid #333440;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: #1f2028;
+}
+
+.form-group input::placeholder {
+    color: #6b7280;
+}
+
+.form-group label {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: #25262d;
+    color: #8b5cf6;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0 0.5rem;
+}
+
+/* Date and Time Input Styling */
+.language-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Main Logo Styling for Language Selection Page */
+.main-logo {
+    text-align: center;
+    margin: 1rem 0 2rem 0;
+    line-height: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+}
+
+.main-logo-english {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.main-logo-hindi {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #8b5cf6;
+    font-family: 'Noto Sans Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    margin-left: 0.1rem;
+}
+
+.language-header h1 .logo-text {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.language-header h1 .logo-english {
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+}
+
+.language-header h1 .logo-hindi {
+    color: #8b5cf6;
+    font-family: 'Noto Sans Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-left: 0.1rem;
+}
+
+/* Date and Time Input Styling - Enhanced for Better Visibility */
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    color-scheme: dark;
+    background: #1a1b23;
+    color: #ffffff;
+    border: 1px solid #333440;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input[type="date"]:focus,
+.form-group input[type="time"]:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: #1f2028;
+}
+
+/* Simple White Icons - Works across browsers */
+.form-group input[type="date"]::-webkit-calendar-picker-indicator,
+.form-group input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+}
+
+/* Text color for date/time fields */
+.form-group input[type="date"]::-webkit-datetime-edit,
+.form-group input[type="time"]::-webkit-datetime-edit,
+.form-group input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.form-group input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+.form-group input[type="date"]::-webkit-datetime-edit-text,
+.form-group input[type="time"]::-webkit-datetime-edit-text,
+.form-group input[type="date"]::-webkit-datetime-edit-month-field,
+.form-group input[type="date"]::-webkit-datetime-edit-day-field,
+.form-group input[type="date"]::-webkit-datetime-edit-year-field,
+.form-group input[type="time"]::-webkit-datetime-edit-hour-field,
+.form-group input[type="time"]::-webkit-datetime-edit-minute-field,
+.form-group input[type="time"]::-webkit-datetime-edit-ampm-field {
+    color: #ffffff;
+}
+
+/* Hide spin buttons */
+.form-group input[type="date"]::-webkit-inner-spin-button,
+.form-group input[type="time"]::-webkit-inner-spin-button,
+.form-group input[type="date"]::-webkit-outer-spin-button,
+.form-group input[type="time"]::-webkit-outer-spin-button {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.get-reading-btn {
+    padding: 1rem 2rem;
+    background: #8b5cf6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.get-reading-btn:hover {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+}
+
+/* Step 3: Insights Styles */
+.insights-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.insights-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.insights-header .astrologer-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 16px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.2rem;
+    color: #1a1b23;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.insights-header .astrologer-avatar i {
+    color: #1a1b23;
+    font-weight: 600;
+}
+
+.insights-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.insights-header p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+.insights-content {
+    background: #25262d;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid #333440;
+}
+
+.insight-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #1a1b23;
+    border-radius: 12px;
+    border-left: 4px solid #8b5cf6;
+}
+
+.insight-section:last-child {
+    margin-bottom: 0;
+}
+
+.insight-section h3 {
+    color: #8b5cf6;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.insight-section p {
+    color: #e5e7eb;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.insight-list {
+    list-style: none;
+    padding: 0;
+}
+
+.insight-list li {
+    color: #e5e7eb;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #333440;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.insight-list li:last-child {
+    border-bottom: none;
+}
+
+.insight-list li::before {
+    content: '•';
+    color: #8b5cf6;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.start-chat-btn {
+    width: 100%;
+    padding: 1.25rem 2rem;
+    background: #8b5cf6;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.start-chat-btn:hover {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+}
+
+/* Step 4: Chat Styles */
+.chat-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    background: #1a1b23;
+}
+
+.chat-header {
+    padding: 2rem;
+    text-align: center;
+    background: #25262d;
+    border-bottom: 1px solid #333440;
+    position: relative;
+}
+
+.chat-header .astrologer-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: #1a1b23;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.chat-header .astrologer-avatar i {
+    color: #1a1b23;
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+.chat-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.chat-header p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.back-to-insights {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: #333440;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.back-to-insights:hover {
+    background: #404152;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #1a1b23;
+}
+
+.chat-input-area {
+    padding: 1.5rem 2rem;
+    background: #25262d;
+    border-top: 1px solid #333440;
+}
+
+.conversation-input-container {
+    display: flex;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    align-items: flex-end;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: #1a1b23;
+    border: 1px solid #333440;
+    border-radius: 24px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    resize: none;
+    min-height: 50px;
+    max-height: 120px;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: #1f2028;
+}
+
+.chat-input::placeholder {
+    color: #6b7280;
+}
+
+.send-chat-btn {
+    padding: 1rem;
+    background: #8b5cf6;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.send-chat-btn:hover {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.2);
+}
+
+.send-chat-btn:disabled {
+    background: #6b7280;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Chat Messages */
+.chat-message {
+    margin-bottom: 1.5rem;
+    animation: slideIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message.user {
+    align-items: flex-end;
+}
+
+.chat-message.assistant {
+    align-items: flex-start;
+}
+
+.message-content {
+    max-width: 70%;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    position: relative;
+}
+
+.chat-message.user .message-content {
+    background: #8b5cf6;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant .message-content {
+    background: #25262d;
+    color: #e5e7eb;
+    border: 1px solid #333440;
+    border-bottom-left-radius: 4px;
+}
+
+.message-content p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 27, 35, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: #1a1b23;
+    animation: pulse 2s infinite;
+}
+
+.loading-avatar i {
+    color: #1a1b23;
+    font-weight: 600;
+}
+
+.loading-text p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    display: inline-block;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0); opacity: 0; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Language Switch Button */
+.language-switch {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #333440;
+    border: 1px solid #8b5cf6;
+    color: #8b5cf6;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.language-switch:hover {
+    background: #8b5cf6;
+    color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .header-content {
+        padding: 0 1rem;
+    }
+
+    .chat-container {
+        height: calc(100vh - 80px);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        padding: 1rem;
+    }
+    
+    .details-form-container,
+    .insights-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .language-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .language-btn {
+        min-width: 250px;
+    }
+
+    .chat-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .chat-header .astrologer-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .chat-header .astrologer-avatar i {
+        font-size: 1.8rem;
+    }
+
+    .chat-header h2 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .chat-header p {
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .back-to-insights {
+        position: static;
+        margin-bottom: 1rem;
+        align-self: flex-start;
+        font-size: 0.85rem;
+        padding: 0.6rem 0.8rem;
+    }
+    
+    .conversation-input-container {
+        padding: 0 1rem;
+        gap: 0.75rem;
+    }
+    
+    .chat-input {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.95rem;
+    }
+    
+    .send-chat-btn {
+        width: 45px;
+        height: 45px;
+    }
+
+    .message-content {
+        max-width: 85%;
+    }
+
+    .main-logo-english {
+        font-size: 2.8rem;
+    }
+
+    .main-logo-hindi {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .insights-header h1 {
+        font-size: 2rem;
+    }
+
+    .language-header h1 {
+        font-size: 2rem;
+    }
+
+    .chat-header h2 {
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+
+    .chat-header p {
+        font-size: 0.9rem;
+    }
+
+    .chat-header .astrologer-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+    }
+
+    .chat-header .astrologer-avatar i {
+        font-size: 1.6rem;
+    }
+
+    .astrologer-avatar {
+        width: 70px !important;
+        height: 70px !important;
+        font-size: 1.5rem !important;
+    }
+
+    .message-content {
+        max-width: 90%;
+        padding: 0.875rem 1.25rem;
+    }
+
+    .logo-text {
+        font-size: 0.9rem;
+    }
+
+    .main-logo-english {
+        font-size: 2.2rem;
+    }
+
+    .main-logo-hindi {
+        font-size: 2rem;
+    }
+}
